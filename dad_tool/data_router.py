@@ -1,19 +1,15 @@
 import json
 import random
 from importlib import resources
-from typing import (
-    Dict,
-    List,
-)
 
 
-def list_addresses(address_tag: str) -> List[Dict[str, str]]:
+def list_addresses(address_tag: str) -> list[dict[str, str]]:
     address_json = _open_json_file(address_tag)
 
     return address_json
 
 
-def random_address(address_tag: str) -> Dict[str, str]:
+def random_address(address_tag: str) -> dict[str, str]:
     address_json = _open_json_file(address_tag)
     random_address = random.choice(address_json)  # nosec - not using random for security
 
@@ -24,7 +20,7 @@ def list_iso_country_codes():
     raise NotImplementedError()
 
 
-def _open_json_file(address_tag: str) -> List[Dict[str, str]]:
+def _open_json_file(address_tag: str) -> list[dict[str, str]]:
     """We use resources.files when opening the file to ensure that the `dad` submodule can be
     referenced from a package context.
     """
@@ -79,7 +75,7 @@ def _variables(address_tag: str) -> str:
         }
 
         data_file_path = data_file_paths[address_tag.upper()]
-    except KeyError:
+    except KeyError:  # noqa: TRY203
         raise
 
     return data_file_path
