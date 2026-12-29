@@ -24,5 +24,12 @@ def test_bad_data():
 
 
 def test_list_iso_country_codes():
-    with pytest.raises(NotImplementedError):
-        _ = dad_tool.list_iso_country_codes()
+    iso_data = dad_tool.list_iso_country_codes()
+
+    assert len(iso_data) == 249
+    assert {
+        "country": "United States of America",
+        "alpha_2_code": "US",
+        "alpha_3_code": "USA",
+    } in iso_data
+    assert all(set(country) == {"country", "alpha_2_code", "alpha_3_code"} for country in iso_data)
