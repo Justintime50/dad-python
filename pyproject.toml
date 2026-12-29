@@ -8,12 +8,12 @@ description = "Dummy Address Data (DAD) - Real addresses from all around the wor
 dynamic = ["version"]
 readme = "README.md"
 requires-python = ">=3.10"
-license = { text = "MIT" }
+license = "MIT"
 authors = [{ name = "Justintime50" }]
 urls = { Homepage = "http://github.com/Justintime50/dad-python" }
 optional-dependencies = { dev = [
     "bandit == 1.9.*",
-    "mypy == 2.4.*",
+    "mypy == 2.5.*",
     "pytest == 9.*",
     "pytest-cov == 7.*",
     "ruff == 0.17.*",
@@ -24,7 +24,7 @@ optional-dependencies = { dev = [
 version = { attr = "dad_tool._version.__version__" }
 
 [tool.setuptools.packages.find]
-exclude = ["examples", "test"]
+exclude = ["examples", "test", "test.*"]
 
 [tool.setuptools.package-data]
 "dad_tool" = [
