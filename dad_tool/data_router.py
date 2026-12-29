@@ -4,12 +4,14 @@ from importlib import resources
 
 
 def list_addresses(address_tag: str) -> list[dict[str, str]]:
+    """Returns all addresses for a case-insensitive location tag."""
     address_json = _open_json_file(address_tag)
 
     return address_json
 
 
 def random_address(address_tag: str) -> dict[str, str]:
+    """Returns a random address for a case-insensitive location tag."""
     address_json = _open_json_file(address_tag)
     random_address = random.choice(address_json)  # nosec - not using random for security
 
@@ -21,7 +23,7 @@ def list_iso_country_codes():
 
 
 def _open_json_file(address_tag: str) -> list[dict[str, str]]:
-    """We use resources.files when opening the file to ensure that the `dad` submodule can be
+    """Uses resources.files when opening the file to ensure that the `dad` submodule can be
     referenced from a package context.
     """
     package_name = "dad_tool"
