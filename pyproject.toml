@@ -7,7 +7,7 @@ name = "dad-tool"
 description = "Dummy Address Data (DAD) - Real addresses from all around the world."
 dynamic = ["version"]
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 license = "MIT"
 authors = [{ name = "Justintime50" }]
 urls = { Homepage = "http://github.com/Justintime50/dad-python" }
