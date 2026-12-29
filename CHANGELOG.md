@@ -1,5 +1,15 @@
 # CHANGELOG
 
+## v4.0.0 (2026-12-28)
+
+- BREAKING: Drops support for Python 3.10
+- Fixes `list_iso_country_codes()` to return the bundled ISO country codes
+- Fixes reading address data containing non-ASCII characters under non-UTF-8 locales
+- Fixes the README to point to the bundled address data
+- Excludes tests from built wheels
+- Migrates license metadata to an SPDX expression
+- Bumps development dependencies and the Codecov GitHub Action
+
 ## v3.0.0 (2025-11-18)
 
 - Drops support for Python 3.9
