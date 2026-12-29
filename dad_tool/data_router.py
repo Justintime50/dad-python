@@ -30,7 +30,7 @@ def _open_json_file(resource_path: str) -> list[dict[str, str]]:
     referenced from a package context.
     """
     package_name = "dad_tool"
-    with resources.files(package_name).joinpath(resource_path).open("r") as address_file:
+    with resources.files(package_name).joinpath(resource_path).open("r", encoding="utf-8") as address_file:
         address_json = json.load(address_file)
 
     return address_json
