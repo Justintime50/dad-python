@@ -12,13 +12,41 @@ def test_random_address():
     address = dad_tool.random_address("US_UT")
 
     assert address["state"] == "UT"
+    assert address in dad_tool.list_addresses("US_UT")
 
 
 def test_list_addresses():
     addresses = dad_tool.list_addresses("US_UT")
 
     assert len(addresses) == 100
-    assert addresses[0]["state"] == "UT"
+    assert {address["state"] for address in addresses} == {"UT"}
+
+    countries = {
+        "AU_VT": "AU",
+        "CA_BC": "CA",
+        "CN_BJ": "CN",
+        "CN_HK": "CN",
+        "EU_DE": "DE",
+        "EU_ES": "ES",
+        "EU_FR": "FR",
+        "EU_UK": "UK",
+        "MX_MX": "MX",
+        "US_AZ": "US",
+        "US_CA": "US",
+        "US_ID": "US",
+        "US_KS": "US",
+        "US_NV": "US",
+        "US_NY": "US",
+        "US_OR": "US",
+        "US_TX": "US",
+        "US_UT": "US",
+        "US_WA": "US",
+    }
+    for address_tag, country in countries.items():
+        addresses = dad_tool.list_addresses(address_tag.lower())
+
+        assert addresses, address_tag
+        assert {address["country"] for address in addresses} == {country}, address_tag
 
 
 def test_list_addresses_non_utf8_locale():
@@ -42,7 +70,12 @@ def test_bad_data():
     with pytest.raises(KeyError) as error:
         _ = dad_tool.random_address("BAD_DATA")
 
-    assert "'BAD_DATA'" == str(error.value)
+    assert str(error.value) == "'BAD_DATA'"
+
+    with pytest.raises(KeyError) as error:
+        _ = dad_tool.list_addresses("BAD_DATA")
+
+    assert str(error.value) == "'BAD_DATA'"
 
 
 def test_list_iso_country_codes():
